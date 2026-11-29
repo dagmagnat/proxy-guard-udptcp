@@ -1,61 +1,34 @@
+[**Русский**](README.md) · [English](README.en.md)
+
 # Proxy Guard UDPTCP
 
-Готовый серверный скрипт для разрешения доверенного IP на нужном порту для TCP, UDP или TCP + UDP трафика.
+Помощник для разрешения доверенного IP на порту TCP/UDP в UFW или iptables, с необязательным добавлением в список исключений Fail2Ban.
 
-Проект подходит для сервера, на который приходит перенаправленный прокси-трафик. Скрипт добавляет разрешающее правило в UFW или iptables, а также может добавить IP в whitelist Fail2Ban и применить базовую сетевую оптимизацию.
+## Установка
 
-## Быстрая установка
-
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/dagmagnat/proxy-guard-udptcp/main/install.sh)
+```sh
+curl -fsSL https://raw.githubusercontent.com/dagmagnat/proxy-guard-udptcp/main/install.sh -o /tmp/proxy-guard-install.sh && sudo bash /tmp/proxy-guard-install.sh
 ```
 
-## Запуск после установки
+Запускайте на своём сервере/роутере с необходимыми правами. Перед запуском изучите скачанный скрипт.
 
-```bash
+## Основные команды
+
+```sh
 sudo proxy-guard-udptcp
+sudo proxy-guard-udptcp --ip 203.0.113.10 --port 443 --proto both --yes
 ```
 
-## Что спрашивает скрипт
+## Работа и ограничения
 
-1. IP разрешенного сервера.
-2. Порт перенаправления.
-3. Протокол: TCP, UDP или TCP + UDP.
-4. Нужно ли добавить IP в whitelist Fail2Ban.
-5. Нужно ли применить базовую оптимизацию сети.
-
-## Неинтерактивный запуск
-
-```bash
-sudo proxy-guard-udptcp --ip 1.2.3.4 --port 443 --proto both --yes
-```
-
-Доступные варианты протокола:
-
-- `tcp`
-- `udp`
-- `both`
-
-Дополнительные параметры:
-
-```bash
-sudo proxy-guard-udptcp --ip 1.2.3.4 --port 443 --proto both --fail2ban yes --tune yes --yes
-```
-
-## Установка из клонированного репозитория
-
-```bash
-git clone https://github.com/dagmagnat/proxy-guard-udptcp.git
-cd proxy-guard-udptcp
-sudo bash install.sh
-```
+Пример IP замените своим. Скрипт добавляет локальное разрешающее правило, но не создаёт VPN, не пересылает трафик и не гарантирует, что остальные адреса запрещены. Ограничения хостера он не снимает. Сетевой тюнинг необязателен; сначала измерьте проблему.
 
 ## Удаление
 
-```bash
+```sh
 sudo bash uninstall.sh
 ```
 
-## Важно
+Команда удаления запускается из скачанной папки проекта. Проверьте оставшиеся правила firewall отдельно.
 
-Скрипт управляет правилами на самом сервере. Если трафик ограничивает хостер, внешняя DDoS-защита или сеть провайдера, это нельзя исправить локальной командой на сервере. В таком случае нужно обращаться к хостеру и просить whitelist, увеличение лимитов или отключение агрессивной фильтрации для нужного IP/порта.
+[Подробная инструкция](GUIDE.ru.md) · [Releases](https://github.com/dagmagnat/proxy-guard-udptcp/releases)
